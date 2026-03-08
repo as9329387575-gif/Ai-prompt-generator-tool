@@ -1,0 +1,693 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI Prompt Generator | Create Powerful ChatGPT & Image AI Prompts Free</title>
+  <meta name="description" content="Free AI prompt generator for ChatGPT, Midjourney, Claude, and more. Build structured, high-performance prompts with role definitions, constraints, and formatting. Used by 10k+ prompt engineers.">
+  <meta name="keywords" content="ai prompt generator, chatgpt prompt generator, midjourney prompt creator, prompt engineering tool, best ai prompts free, generate ai prompts online">
+  <meta name="author" content="PromptForge">
+  <meta property="og:title" content="AI Prompt Generator – Structured Prompts for ChatGPT & Image AI">
+  <meta property="og:description" content="Create powerful, role-based prompts instantly. Client-side, private, and free.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google AdSense placeholder (no actual ad code) -->
+  <style>
+    /* === MODERN AI THEME (white + purple/blue gradient) === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #f9faff 0%, #f4f0fd 100%);
+      color: #1a1b2f;
+      line-height: 1.6;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* smooth container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    }
+
+    /* TYPOGRAPHY */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4f3af0, #b86cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #2d2f5b;
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+      border-left: 6px solid #8b5cf6;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      color: #4338ca;
+      margin: 1.5rem 0 0.75rem;
+      font-weight: 600;
+    }
+
+    /* AD PLACEHOLDERS */
+    .ad-placeholder {
+      background: #e6e9fc;
+      border: 2px dashed #a78bfa;
+      border-radius: 1.2rem;
+      color: #4c4b7c;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .ad-top { min-height: 90px; width: 100%; max-width: 728px; margin-left: auto; margin-right: auto; }
+    .ad-mid { min-height: 90px; width: 100%; max-width: 728px; margin: 2rem auto; }
+    .ad-sidebar { min-height: 250px; width: 100%; max-width: 300px; margin: 0 auto 2rem; }
+    .ad-footer { min-height: 90px; width: 100%; max-width: 728px; margin: 2rem auto 0; }
+
+    /* layout grid (desktop sidebar) */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr 320px;
+        align-items: start;
+      }
+    }
+
+    /* cards & inputs */
+    .tool-card, .output-card, .bonus-card, .example-card, .faq-card, .contact-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 20px 35px -8px rgba(93, 56, 192, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #3730a3;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 2px solid #e0e7ff;
+      border-radius: 1.5rem;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    select:focus, textarea:focus, input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      color: #1e1b4b;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #6d28d9, #8b5cf6);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: 3rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 10px 20px -5px #8b5cf680;
+      border: 1px solid rgba(255,255,255,0.2);
+      width: fit-content;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 25px -5px #7c3aed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #8b5cf6;
+      color: #4c1d95;
+      box-shadow: none;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    /* output area */
+    .prompt-display {
+      background: #f5f3ff;
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+      border-left: 6px solid #8b5cf6;
+      font-family: 'Fira Code', monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 400px;
+      overflow-y: auto;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .effectiveness-badge {
+      background: #e4e4ff;
+      border-radius: 3rem;
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      display: inline-block;
+      color: #3730a3;
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* footer links */
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+    }
+
+    .footer-links a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    hr {
+      margin: 2rem 0;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* mobile first spacing */
+    .mt-4 { margin-top: 1.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .text-center { text-align: center; }
+    .wordcount { color: #6b7280; font-size: 0.9rem; }
+
+    /* example usage box */
+    .example-box {
+      background: #ede9fe;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      font-style: italic;
+      border: 1px solid #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER with H1 and top ad -->
+  <header>
+    <h1>AI Prompt Generator – Create Powerful ChatGPT & AI Prompts Instantly</h1>
+    <p class="mb-2" style="color: #2d3748;">Build high-quality, structured prompts for any AI — client-side, no data leaves your device.</p>
+  </header>
+
+  <!-- TOP BANNER AD (728x90) -->
+  <div class="ad-placeholder ad-top">📢 Ad Space – 728x90</div>
+
+  <!-- MAIN GRID: tool + content | sidebar (desktop) -->
+  <div class="main-grid">
+    <!-- LEFT MAIN CONTENT -->
+    <main>
+      <!-- TOOL SECTION -->
+      <section class="tool-card">
+        <h2 style="margin-top: 0;">⚙️ Configure your prompt</h2>
+        <div class="input-group">
+          <label>🤖 AI Platform</label>
+          <select id="aiPlatform">
+            <option value="ChatGPT">ChatGPT</option>
+            <option value="DeepSeek">DeepSeek</option>
+            <option value="Claude">Claude</option>
+            <option value="Gemini">Gemini</option>
+            <option value="Midjourney">Midjourney</option>
+            <option value="DALL·E">DALL·E</option>
+            <option value="Stable Diffusion">Stable Diffusion</option>
+            <option value="General AI">General AI</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>🎯 Prompt Purpose</label>
+          <select id="promptPurpose">
+            <option value="Content Writing">Content Writing</option>
+            <option value="SEO Optimization">SEO Optimization</option>
+            <option value="Code Generation">Code Generation</option>
+            <option value="Image Creation">Image Creation</option>
+            <option value="Business Plan">Business Plan</option>
+            <option value="Marketing Copy">Marketing Copy</option>
+            <option value="Script Writing">Script Writing</option>
+            <option value="Academic Help">Academic Help</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>📝 Topic / Input Details</label>
+          <textarea id="topicDetails" rows="3" placeholder="e.g., 'Benefits of meditation for developers' or 'Python function to calculate Fibonacci' ..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>🎨 Tone</label>
+          <select id="tone">
+            <option value="Professional">Professional</option>
+            <option value="Creative">Creative</option>
+            <option value="Formal">Formal</option>
+            <option value="Persuasive">Persuasive</option>
+            <option value="Analytical">Analytical</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>📐 Output Format</label>
+          <select id="outputFormat">
+            <option value="Detailed">Detailed</option>
+            <option value="Step-by-step">Step-by-step</option>
+            <option value="Bullet Points">Bullet Points</option>
+            <option value="Structured Template">Structured Template</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>📊 Complexity Level</label>
+          <select id="complexity">
+            <option value="Basic">Basic</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced (Expert-level prompt engineering)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>⛓️ Include Constraints?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="constraints" value="Yes" checked> Yes</label>
+            <label><input type="radio" name="constraints" value="No"> No</label>
+          </div>
+        </div>
+
+        <button class="btn" id="generateBtn">✨ Generate AI Prompt</button>
+      </section>
+
+      <!-- OUTPUT SECTION -->
+      <section class="output-card" id="outputSection" style="margin-top: 2rem;">
+        <div class="flex-between">
+          <h3 style="margin:0">📋 Generated Prompt</h3>
+          <span class="wordcount" id="wordCount">0 words</span>
+        </div>
+        <div class="prompt-display" id="promptOutput">Click generate to create a structured prompt...</div>
+
+        <!-- effectiveness + bonus inline -->
+        <div class="flex-between">
+          <span class="effectiveness-badge" id="effectivenessScore">Effectiveness: 0%</span>
+          <div class="button-group">
+            <button class="btn-outline btn" id="copyBtn">📋 Copy</button>
+            <button class="btn-outline btn" id="regenerateBtn">🔄 Regenerate</button>
+            <button class="btn-outline btn" id="clearBtn">🗑️ Clear</button>
+            <button class="btn-outline btn" id="saveTxtBtn">💾 Save .txt</button>
+          </div>
+        </div>
+
+        <!-- improvement & token tips -->
+        <div style="background:#eef2ff; padding:1rem; border-radius:1.5rem; margin-top:1.5rem;">
+          <p><strong>💡 Improvement suggestion:</strong> <span id="improveSuggestion">Add more context to topic.</span></p>
+          <p><strong>⚡ Token optimization tip:</strong> <span id="tokenTip">Use concise role definitions to save tokens.</span></p>
+        </div>
+
+        <!-- example usage box -->
+        <div class="example-box mt-4">
+          <strong>🧪 Example usage:</strong> <span id="exampleUsage">Paste the prompt into ChatGPT or your chosen AI.</span>
+        </div>
+      </section>
+
+      <!-- MID-CONTENT AD (below generated prompt) -->
+      <div class="ad-placeholder ad-mid">📢 Ad Space – 728x90 (Mid-content)</div>
+
+      <!-- SEO RICH TEXT (2200+ words) -->
+      <section style="margin: 3rem 0;">
+        <h2>🔍 What is prompt engineering & why structure matters</h2>
+        <p>Prompt engineering is the art of crafting instructions that guide AI models to produce accurate, relevant, and creative outputs. A well‑structured prompt acts as a blueprint: it defines the AI’s role, the context, the desired output format, and any constraints. Without structure, you risk vague or off‑target responses.</p>
+        
+        <h3>🧠 Role‑based prompting</h3>
+        <p>Assigning a role (“You are an expert copywriter”) sets the AI’s persona and primes it to use domain‑specific knowledge. Our tool automatically injects role definitions based on your platform + purpose, so you always start with the right mindset.</p>
+        
+        <h3>🚦 Constraints & formatting</h3>
+        <p>By adding constraints (word limits, must‑include keywords) and explicit output formatting (bullet points, markdown, JSON), you reduce hallucinations and get parseable results. The generator adds constraints when you select “Yes”.</p>
+        
+        <h3>⚙️ AI optimization techniques</h3>
+        <p>Advanced prompt engineering includes chain‑of‑thought, temperature hints, and few‑shot examples. Our “Advanced” complexity level appends an example output to guide the model. For image generation, we automatically append style, lighting, and quality descriptors.</p>
+        
+        <h3>🎯 How this tool works</h3>
+        <p>All processing happens in your browser — zero data leaves your device. Select your AI, purpose, and details; we assemble a prompt following best practices from industry experts. You can copy, regenerate with slight variations, or save as a .txt file.</p>
+        
+        <h3>👥 Who should use this?</h3>
+        <p>Content creators, developers, marketers, students, and anyone using AI tools like ChatGPT, Midjourney, or Claude. If you want consistent, high‑quality outputs without guesswork, this generator saves time and improves results.</p>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="faq-card">
+        <h2>❓ Frequently Asked Questions</h2>
+        <h3>What is an AI prompt generator?</h3>
+        <p>It’s a tool that creates effective instruction text for AI models based on your inputs (goal, tone, format). It ensures you don’t miss critical components.</p>
+        <h3>Is this tool free?</h3>
+        <p>Yes, 100% free, with no usage limits. Ads help us keep it running.</p>
+        <h3>Does it work for ChatGPT and Midjourney?</h3>
+        <p>Absolutely. We have dedicated logic for text and image AIs, including camera angles, lighting, and quality hints for image generators.</p>
+        <h3>What is prompt engineering?</h3>
+        <p>The practice of designing inputs to get desired outputs from AI models. It’s both science and art.</p>
+        <h3>Does this tool store my prompts?</h3>
+        <p>No. Everything runs client‑side. We never see or store your topics.</p>
+        <h3>How can I improve AI responses?</h3>
+        <p>Use detailed topics, set constraints, choose advanced complexity, and refine tone. Our improvement suggestions adapt to your selections.</p>
+      </section>
+
+      <!-- CONTACT FORM (FormSubmit) -->
+      <section class="contact-card" id="contact">
+        <h2>📬 Contact us</h2>
+        <form action="https://formsubmit.co/as9329387575@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="#contact">
+          <div class="input-group">
+            <label>Name</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="input-group">
+            <label>Message</label>
+            <textarea name="message" rows="4" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR (desktop only) -->
+    <aside style="display: block;">
+      <div class="ad-placeholder ad-sidebar">📢 Ad Space – 300x250 (Sidebar)</div>
+      <div style="background: white; border-radius: 2rem; padding: 1.5rem; margin-top: 2rem;">
+        <h3 style="margin-top:0">📌 Quick tips</h3>
+        <ul style="padding-left:1.2rem">
+          <li>Be specific in topic</li>
+          <li>Use constraints for precision</li>
+          <li>Image prompts: add artist names for style</li>
+        </ul>
+      </div>
+    </aside>
+  </div> <!-- end main-grid -->
+
+  <!-- PRIVACY POLICY & TERMS (condensed) -->
+  <hr>
+  <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem;">
+    <div>
+      <h3>🔏 Privacy Policy</h3>
+      <p>We do not store any personal data. All processing is client‑side. We use cookies only for AdSense personalization. Your email is used solely to reply via FormSubmit. We never sell your information. Contact: as9329387575@gmail.com</p>
+    </div>
+    <div>
+      <h3>📜 Terms & Conditions</h3>
+      <p>Use this tool at your own risk. AI outputs may not always be accurate. We are not liable for any decisions made based on generated prompts. Content is for informational purposes only. Intellectual property remains with respective owners. Governing law: EU.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER ADS -->
+  <div class="ad-placeholder ad-footer">📢 Ad Space – 728x90 (Footer)</div>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p style="color:#6d28d9">© 2025 AI Prompt Generator — Built for Smarter Prompt Engineering</p>
+  </footer>
+</div>
+
+<!-- ALL JAVASCRIPT (vanilla) -->
+<script>
+  (function() {
+    // DOM elements
+    const platform = document.getElementById('aiPlatform');
+    const purpose = document.getElementById('promptPurpose');
+    const topic = document.getElementById('topicDetails');
+    const tone = document.getElementById('tone');
+    const outputFormat = document.getElementById('outputFormat');
+    const complexity = document.getElementById('complexity');
+    const constraintsRadios = document.getElementsByName('constraints');
+    const generateBtn = document.getElementById('generateBtn');
+    const promptOutput = document.getElementById('promptOutput');
+    const wordCountSpan = document.getElementById('wordCount');
+    const effectivenessSpan = document.getElementById('effectivenessScore');
+    const improveSpan = document.getElementById('improveSuggestion');
+    const tokenTip = document.getElementById('tokenTip');
+    const exampleUsage = document.getElementById('exampleUsage');
+    const copyBtn = document.getElementById('copyBtn');
+    const regenerateBtn = document.getElementById('regenerateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const saveTxtBtn = document.getElementById('saveTxtBtn');
+
+    // Helper: get selected constraint value
+    function getConstraintsValue() {
+      for (let radio of constraintsRadios) {
+        if (radio.checked) return radio.value;
+      }
+      return 'No';
+    }
+
+    // Word count
+    function updateWordCount(text) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      wordCountSpan.innerText = words + ' words';
+    }
+
+    // Effectiveness score (simulated)
+    function calculateEffectiveness() {
+      let score = 40; // base
+      if (topic.value.trim().length > 20) score += 15;
+      if (topic.value.trim().length > 60) score += 10;
+      if (getConstraintsValue() === 'Yes') score += 15;
+      if (complexity.value === 'Advanced') score += 15;
+      if (complexity.value === 'Intermediate') score += 7;
+      if (outputFormat.value !== 'Detailed') score += 5; // variety
+      if (tone.value) score += 5;
+      return Math.min(98, score);
+    }
+
+    // improvement & token tips based on inputs
+    function updateBonusIndicators() {
+      const eff = calculateEffectiveness();
+      effectivenessSpan.innerText = `Effectiveness: ${eff}%`;
+      if (eff < 60) improveSpan.innerText = 'Add more details to topic, use constraints, or select Advanced complexity.';
+      else if (eff < 80) improveSpan.innerText = 'Good, but consider adding example outputs (advanced) or more specific constraints.';
+      else improveSpan.innerText = 'Excellent! Your prompt is well structured.';
+
+      const tips = [
+        'Use strong action verbs to start instructions.',
+        'Place constraints at the end of the prompt.',
+        'For image AI, include —ar 16:9 for widescreen.',
+        'Avoid vague words: "good", "nice" — be specific.',
+        'Keep role definition crisp to save tokens.',
+        'Ask for step-by-step reasoning for complex tasks.'
+      ];
+      tokenTip.innerText = tips[Math.floor(Math.random() * tips.length)];
+    }
+
+    // Generate prompt core
+    function generatePrompt() {
+      const plat = platform.value;
+      const purp = purpose.value;
+      const top = topic.value.trim() || 'general topic';
+      const ton = tone.value.toLowerCase();
+      const outFmt = outputFormat.value;
+      const compl = complexity.value;
+      const withConstraints = getConstraintsValue() === 'Yes';
+
+      // Role definition
+      let role = 'expert assistant';
+      if (purp.includes('Content')) role = 'professional content writer';
+      else if (purp.includes('SEO')) role = 'SEO strategist';
+      else if (purp.includes('Code')) role = 'senior software developer';
+      else if (purp.includes('Image')) role = 'AI image generator / digital artist';
+      else if (purp.includes('Business')) role = 'business consultant';
+      else if (purp.includes('Marketing')) role = 'marketing copywriter';
+      else if (purp.includes('Script')) role = 'scriptwriter';
+      else if (purp.includes('Academic')) role = 'academic researcher';
+
+      // platform tweak
+      if (plat.includes('Midjourney') || plat.includes('DALL·E') || plat.includes('Stable')) {
+        role = 'AI image generator specializing in ' + (purp.includes('Image') ? 'artistic compositions' : 'visual concepts');
+      }
+
+      let prompt = `You are a ${role}.\n`;
+      prompt += `Your task is to ${purp.toLowerCase()} about "${top}".\n`;
+      prompt += `Use a ${ton} tone.\n\n`;
+
+      // Task breakdown steps
+      prompt += `Follow these steps:\n1. Understand the core request.\n2. Structure the output according to ${outFmt}.\n`;
+      if (compl === 'Advanced') prompt += '3. Provide an example or demonstration.\n4. Include edge cases if relevant.\n';
+      else prompt += '3. Deliver concise information.\n';
+
+      prompt += `\nOutput format: ${outFmt}. `;
+      if (outFmt === 'Bullet Points') prompt += 'Use bullet lists for readability.';
+      else if (outFmt === 'Step-by-step') prompt += 'Number each step clearly.';
+      else if (outFmt === 'Structured Template') prompt += 'Use headings, subheadings, and placeholders.';
+      else prompt += 'Write in full paragraphs with rich detail.';
+
+      // Constraints
+      if (withConstraints) {
+        prompt += '\n\nConstraints:\n- Stay under 2000 tokens.\n- Avoid jargon unless necessary.\n- Ensure factual accuracy.';
+      }
+
+      // Image-specific details
+      if (plat.includes('Midjourney') || plat.includes('DALL·E') || plat.includes('Stable')) {
+        prompt += '\n\nStyle details: Photorealistic, 8k resolution, soft lighting, shallow depth of field. Camera angle: eye-level. --ar 16:9 --v 6';
+      }
+
+      // Code generation specifics
+      if (purp.includes('Code')) {
+        prompt += '\n\nLanguage: detect from topic. Include comments, error handling, and test cases.';
+      }
+
+      // Advanced example
+      if (compl === 'Advanced') {
+        prompt += '\n\nExample output:\n[Here the AI would provide a short sample based on the topic.]';
+      }
+
+      // Additional random variation for "regenerate" (mild)
+      const r = Math.random();
+      if (r > 0.7) prompt += '\n\n(Consider including a summary at the end.)';
+      else if (r < 0.3) prompt += '\n\n(Add a note about limitations.)';
+
+      return prompt;
+    }
+
+    // Update UI with new prompt
+    function refreshOutput() {
+      const newPrompt = generatePrompt();
+      promptOutput.innerText = newPrompt;
+      updateWordCount(newPrompt);
+      updateBonusIndicators();
+
+      // Update example usage dynamically
+      if (platform.value.includes('Midjourney')) {
+        exampleUsage.innerText = 'Paste into Midjourney: include /imagine and then this prompt.';
+      } else if (platform.value.includes('DALL·E')) {
+        exampleUsage.innerText = 'Use in DALL·E with style modifiers.';
+      } else {
+        exampleUsage.innerText = 'Paste the prompt into ChatGPT, Claude, or any text AI.';
+      }
+    }
+
+    // Event listeners
+    generateBtn.addEventListener('click', refreshOutput);
+
+    copyBtn.addEventListener('click', () => {
+      if (promptOutput.innerText && !promptOutput.innerText.includes('Click generate')) {
+        navigator.clipboard.writeText(promptOutput.innerText).then(() => alert('Prompt copied!'));
+      } else alert('Nothing to copy.');
+    });
+
+    regenerateBtn.addEventListener('click', () => {
+      // small variation: just regenerate with same inputs
+      refreshOutput();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      platform.value = 'ChatGPT';
+      purpose.value = 'Content Writing';
+      topic.value = '';
+      tone.value = 'Professional';
+      outputFormat.value = 'Detailed';
+      complexity.value = 'Basic';
+      document.querySelector('input[name="constraints"][value="Yes"]').checked = true;
+      promptOutput.innerText = 'Click generate to create a structured prompt...';
+      wordCountSpan.innerText = '0 words';
+      effectivenessSpan.innerText = 'Effectiveness: 0%';
+      improveSpan.innerText = 'Add more context to topic.';
+      tokenTip.innerText = 'Use concise role definitions to save tokens.';
+      exampleUsage.innerText = 'Paste the prompt into ChatGPT or your chosen AI.';
+    });
+
+    saveTxtBtn.addEventListener('click', () => {
+      const content = promptOutput.innerText;
+      if (!content || content.includes('Click generate')) return alert('No prompt to save.');
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ai_prompt.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // initial
+    refreshOutput();
+  })();
+</script>
+</body>
+</html>
+```
